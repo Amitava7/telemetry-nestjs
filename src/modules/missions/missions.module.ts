@@ -1,7 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { MissionsController } from './missions.controller';
 import { MissionsService } from './missions.service';
-import { InMemoryMissionRepository } from './repositories/in-memory-mission.repository';
+import { PrismaMissionRepository } from './repositories/prisma-mission.repository';
 import { MISSION_REPOSITORY } from './repositories/mission.repository';
 import { ProbesModule } from '../probes/probes.module';
 import { MissionStatusService } from './mission-status.service';
@@ -14,7 +14,7 @@ import { MissionStatusService } from './mission-status.service';
         MissionStatusService,
         {
             provide: MISSION_REPOSITORY,
-            useClass: InMemoryMissionRepository,
+            useClass: PrismaMissionRepository,
         },
     ],
     exports: [MISSION_REPOSITORY, MissionStatusService],

@@ -1,0 +1,28 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Mission {
+  id        String   @id
+  name      String
+  createdAt DateTime
+}
+
+model Probe {
+  id        String   @id
+  name      String
+  missionId String
+  createdAt DateTime
+}
+
+model TelemetryEvent {
+  id        String   @id
+  probeId   String
+  missionId String
+  timestamp DateTime
+  metrics   String // Stored as JSON string
+}

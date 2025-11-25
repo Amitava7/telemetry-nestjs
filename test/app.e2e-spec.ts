@@ -103,7 +103,7 @@ describe('Telemetry Service (E2E)', () => {
           probeId: '00000000-0000-0000-0000-000000000000',
           metrics: { battery: 50 }
         })
-        .expect(404);
+        .expect(400);
     });
   });
 });

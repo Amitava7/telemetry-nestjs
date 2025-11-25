@@ -13,3 +13,5 @@ npm-debug.log*
 # temp directory
 .temp
 .tmp
+
+/generated/prisma
