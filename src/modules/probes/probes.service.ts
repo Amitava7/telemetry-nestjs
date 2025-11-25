@@ -17,7 +17,6 @@ export class ProbesService {
 
     async create(dto: CreateProbeDto): Promise<Probe> {
         let missionId = dto.missionId;
-
         if (missionId) {
             const mission = await this.missionRepository.findById(missionId);
             if (!mission) {

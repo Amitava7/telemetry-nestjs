@@ -4,7 +4,9 @@ import { type ITelemetryRepository, TELEMETRY_REPOSITORY } from './repositories/
 import { type IProbeRepository, PROBE_REPOSITORY } from '../probes/repositories/probe.repository';
 import { CreateTelemetryDto } from './dto/create-telemetry.dto';
 import { TelemetryEvent } from './domain/telemetry.entity';
-import { MissionStatusService } from '../missions/mission-status.service';
+import { EVENT_BUS, type IEventBus } from 'src/core/core.module';
+
+export const TELEMETRY_RECEIVED_EVENT = 'TelemetryReceived';
 
 @Injectable()
 export class TelemetryService {
@@ -13,7 +15,8 @@ export class TelemetryService {
         private readonly telemetryRepository: ITelemetryRepository,
         @Inject(PROBE_REPOSITORY)
         private readonly probeRepository: IProbeRepository,
-        private readonly statusService: MissionStatusService,
+        @Inject(EVENT_BUS)
+        private readonly eventBus: IEventBus,
     ) { }
 
     async processTelemetry(dto: CreateTelemetryDto) {
@@ -32,31 +35,7 @@ export class TelemetryService {
         );
 
         await this.telemetryRepository.create(event);
-        this.handleTelemetryReceived(event);
+        this.eventBus.publish<TelemetryEvent>(TELEMETRY_RECEIVED_EVENT, event);
         return { eventId, status: 'accepted' };
-    }
-
-    handleTelemetryReceived(event: TelemetryEvent) {
-        const { metrics } = event;
-        let isAnomaly = false;
-
-        if (metrics.battery !== undefined && metrics.battery < 20) {
-            isAnomaly = true;
-        }
-        if (
-            metrics.temperature !== undefined &&
-            (metrics.temperature < -40 || metrics.temperature > 85)
-        ) {
-            isAnomaly = true;
-        }
-
-        // Update Status State
-        this.statusService.updateProbeStatus(
-            event.missionId,
-            event.probeId,
-            event.timestamp,
-            metrics,
-            isAnomaly,
-        );
     }
 }
