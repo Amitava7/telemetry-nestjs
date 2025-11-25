@@ -1,1 +1,15 @@
-node_modules
+# Nestjs specific
+/dist
+/node_modules
+/build
+/tmp
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+
+# temp directory
+.temp
+.tmp
